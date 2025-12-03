@@ -1,6 +1,7 @@
 #ifndef GAME_H
 #define GAME_H
 #define BOARD_SIZE 24
+#include "node.h"
 
 typedef enum _PlayerTurn{
   RED,
@@ -15,10 +16,12 @@ typedef enum _NodeState{
 
 typedef struct _GameState{
 NodeState board[BOARD_SIZE][BOARD_SIZE];
+Node* nodeboard[25][25];
 PlayerTurn current_turn;
+int gameover;
 }GameState;
 
 void place_peg(GameState *game, int r, int c);
+void init_game(GameState *game);
 
 #endif
-
